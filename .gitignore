@@ -1,0 +1,10 @@
+build/
+.gradle/
+node_modules/
+dist/
+.angular/
+*.log
+.idea/
+.vscode/
+.env*
+HELP.md
