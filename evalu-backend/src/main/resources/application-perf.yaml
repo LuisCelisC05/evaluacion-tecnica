@@ -1,0 +1,21 @@
+# Perfil de medicion de rendimiento: gradlew.bat bootRun --args=--spring.profiles.active=perf
+# (con -Xmx2g, ver README). No usar fuera de pruebas de carga.
+spring:
+  h2:
+    console:
+      enabled: false
+  jpa:
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          batch_size: 1000
+logging:
+  level:
+    root: WARN
+    com.evalu.tecnica: INFO
+app:
+  perf:
+    precintos: ${PERF_PRECINTOS:250000}
+    con-eventos: ${PERF_CON_EVENTOS:200000}
+    eventos-por-precinto: ${PERF_EVENTOS_POR_PRECINTO:5}
