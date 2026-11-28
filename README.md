@@ -55,7 +55,7 @@ node perf/registro-load.mjs --mode=get  --duration=30     # consulta: meta p95 <
 node perf/registro-load.mjs --mode=post --duration=600    # corrida completa de 10 minutos del enunciado
 ```
 
-El script espera a que termine la carga, reporta p50, p95 y p99, y sale con código distinto de cero si no cumple la meta. Resultados y límites de la medición: ver `DECISIONES.md` (D-13).
+El script espera a que termine la carga, reporta p50, p95 y p99, y sale con código distinto de cero si no cumple la meta. Resultados y límites de la medición: ver `DECISIONES.md` (D-11).
 
 ## Conexión del frontend con la API
 
