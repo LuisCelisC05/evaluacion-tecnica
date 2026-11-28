@@ -12,9 +12,13 @@ spring:
     hibernate:
       ddl-auto: create-drop
     open-in-view: false
+    defer-datasource-initialization: true
     properties:
       hibernate:
         format_sql: true
+  sql:
+    init:
+      encoding: UTF-8
   h2:
     console:
       enabled: true
