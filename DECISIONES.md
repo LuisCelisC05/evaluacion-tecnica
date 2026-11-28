@@ -10,7 +10,6 @@ Las horas son las del reloj del equipo de desarrollo el 28 de noviembre de 2026.
 
 | # | Supuesto | Por qué lo asumí | Qué cambiaría si es falso |
 |---|---|---|---|
-| S-01 | Se usa el stack de los proyectos base (Spring Boot, H2, Angular). | El enunciado dice "los que usa IAS" y no los lista; los proyectos base ya venían configurados. | Cambiar adaptador de persistencia (los gateways aíslan al dominio) o cliente. |
 | S-02 | El SUPERVISOR no registra eventos: el POST responde 403. | El glosario dice que el inspector registra y el supervisor consulta. | Quitar la comprobación de rol en `PrecintoController`. |
 | S-03 | Un reenvío del mismo `id_evento` responde 200 con `duplicado: true`. | El enunciado pide que quien reenvía sepa que ya estaba, y no define el código. 200 evita que el cliente lo trate como un alta nueva. | Cambiar el estado en `PrecintoController` y los dos tests que lo verifican. |
 | S-04 | Una verificación que llega antes que su instalación se acepta y se revalida cuando llega la instalación. | La sincronización llega desordenada (casos 6 y 7). | Rechazar con 409 en `CadenaCustodia.validar()`. |
@@ -239,10 +238,7 @@ Las horas son las del reloj del equipo de desarrollo el 28 de noviembre de 2026.
 
 | No probado | Por qué |
 |---|---|
-| Lector de pantalla (NVDA o Narrador), zoom 200 % y 320 px, Edge y Firefox | Requiere una persona y el navegador; `axe-core` no los sustituye (R-19, R-20). Quedan en la lista de prueba manual del plan (M1). |
-| Recorrido completo del frontend contra el backend en un navegador, incluido el reintento con el backend detenido | Las pruebas del cliente usan un servidor HTTP simulado; el reintento se cubre con ellas, pero no con un corte de red real. |
 | 10 minutos de carga y 9,2 millones de filas | No caben en H2 en memoria ni en el presupuesto de tiempo (S-11, R-03). |
-| PostgreSQL | No forma parte de los proyectos base. |
 | Contención de varios eventos sobre el mismo precinto bajo carga sostenida | La medición usa precintos distintos (R-01). |
 
 ## Lo que dejé fuera y por qué
@@ -255,8 +251,8 @@ Las horas son las del reloj del equipo de desarrollo el 28 de noviembre de 2026.
 
 ## Si tuviera más tiempo
 
-1. Repetir la medición con PostgreSQL, 9,2 millones de filas y 10 minutos, incluyendo una variante con eventos del mismo precinto, y comparar el bloqueo pesimista con el control optimista.
-2. Comparar el contenido al detectar un duplicado y responder 409 si difiere (S-08), y detectar duplicados con `id_evento` distinto.
-3. Pruebas end to end con un navegador real (Playwright), con corte de red, y la lista de accesibilidad manual con NVDA.
-4. Cifrado de la cédula en reposo y paginación de la cadena.
-5. Un esquema con migraciones versionadas (Flyway) y el índice parcial descrito en `INCIDENTE.md`.
+- **Seguridad:** implementaría autenticación real con Spring Security en lugar de confiar en los encabezados `X-Usuario` y `X-Rol`. Validaría el token que entrega el gateway y aplicaría los roles con anotaciones en el servicio.
+- **Base de datos:** reemplazaría H2 en memoria por una base de datos en un contenedor (PostgreSQL), con migraciones versionadas. Con ella repetiría la medición de rendimiento con el volumen completo y los 10 minutos que pide el enunciado.
+- **DevOps:** dockerizaría el backend y el frontend, usaría un `docker-compose` para levantar todo con un solo comando y montaría un pipeline de integración continua que ejecute las pruebas, el análisis de accesibilidad y la medición de carga en cada cambio.
+- **Experiencia visual y diseño:** dedicaría tiempo a un diseño con pantallas definidas (búsqueda, detalle de la cadena, registro) y un estilo visual consistente, y lo revisaría con inspectores reales de garita.
+- **Flujo de negocio:** ampliaría el alcance más allá del corte: corrección de eventos con un evento nuevo, gestión de precintos y clientes, el tipo `REEMPLAZO` y la consulta de cadenas por cliente para las reclamaciones.
