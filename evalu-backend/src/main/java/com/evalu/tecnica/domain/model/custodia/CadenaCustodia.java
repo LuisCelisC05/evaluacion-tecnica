@@ -22,6 +22,10 @@ public final class CadenaCustodia {
         this.eventos = eventos;
     }
 
+    public static CadenaCustodia of(EventoCustodia... eventos) {
+        return de(List.of(eventos));
+    }
+
     public static CadenaCustodia de(List<EventoCustodia> eventos) {
         List<EventoCustodia> ordenados = new ArrayList<>(eventos);
         ordenados.sort(ORDEN);
