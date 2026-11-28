@@ -10,19 +10,19 @@ Las horas son las del reloj del equipo de desarrollo el 28 de noviembre de 2026.
 
 | # | Supuesto | Por qué lo asumí | Qué cambiaría si es falso |
 |---|---|---|---|
-| S-02 | El SUPERVISOR no registra eventos: el POST responde 403. | El glosario dice que el inspector registra y el supervisor consulta. | Quitar la comprobación de rol en `PrecintoController`. |
-| S-03 | Un reenvío del mismo `id_evento` responde 200 con `duplicado: true`. | El enunciado pide que quien reenvía sepa que ya estaba, y no define el código. 200 evita que el cliente lo trate como un alta nueva. | Cambiar el estado en `PrecintoController` y los dos tests que lo verifican. |
-| S-04 | Una verificación que llega antes que su instalación se acepta y se revalida cuando llega la instalación. | La sincronización llega desordenada (casos 6 y 7). | Rechazar con 409 en `CadenaCustodia.validar()`. |
-| S-05 | Una placa distinta entre eventos del mismo precinto se acepta (caso 12). | Bloquearla perdería eventos reales de campo. | Agregar la comparación en el validador de cadena. |
-| S-06 | La hora del evento no puede superar la hora del servidor más 5 minutos (regla 4). | El caso 13 (42 min en el futuro) exige alguna regla; 5 minutos cubre desajustes pequeños de reloj. | Cambiar `TOLERANCIA_FUTURO` en el caso de uso y su espejo en el cliente. |
-| S-07 | Un retiro INTEGRO después de una verificación VIOLENTADO se acepta. | La regla del enunciado solo restringe verificaciones. | Extender la regla 3 de `CadenaCustodia` a los retiros. |
-| S-08 | Mismo `id_evento` con contenido distinto: se devuelve el original sin compararlo. | El enunciado no define el caso; comparar agrega reglas no pedidas. | Comparar campos al detectar un duplicado y responder 409 si difieren. |
-| S-09 | El cliente es un texto en `precinto`, no una entidad. | El enunciado no pide gestionar clientes. | Agregar la tabla `cliente` y una clave foránea. |
-| S-10 | El script de carga es el `data.sql` que se ejecuta al arrancar. | "Incluye un script que cargue los precintos de ejemplo." | Separar el script y su ejecución manual. |
-| S-11 | Con la memoria del equipo, la prueba de carga usa 1,25 millones de filas y 60 s. | H2 en memoria no soporta 9,2 millones con `-Xmx2g`. | Repetir con PostgreSQL y el volumen completo. |
-| S-12 | El diseño de REEMPLAZO de `GUIA-EXTENSION.md` es una propuesta. | El enunciado no define la representación ni el contrato. | Rehacer los pasos 1, 4 y 5 de la guía. |
-| S-13 | Un `X-Rol` con un valor desconocido recibe 403, y la ausencia de `X-Usuario` o `X-Rol` recibe 401. | El gateway entrega solo `INSPECTOR` o `SUPERVISOR`. | Tratar el valor desconocido como 401. |
-| S-14 | La pantalla de garita registra siempre con `origen = garita-web`. | El enunciado define ese origen para la garita; pedirlo al usuario añade errores. | Agregar el campo al formulario con la validación `TAB-nnn` o `garita-web`. |
+| S-01 | El SUPERVISOR no registra eventos: el POST responde 403. | El glosario dice que el inspector registra y el supervisor consulta. | Quitar la comprobación de rol en `PrecintoController`. |
+| S-02 | Un reenvío del mismo `id_evento` responde 200 con `duplicado: true`. | El enunciado pide que quien reenvía sepa que ya estaba, y no define el código. 200 evita que el cliente lo trate como un alta nueva. | Cambiar el estado en `PrecintoController` y los dos tests que lo verifican. |
+| S-03 | Una verificación que llega antes que su instalación se acepta y se revalida cuando llega la instalación. | La sincronización llega desordenada (casos 6 y 7). | Rechazar con 409 en `CadenaCustodia.validar()`. |
+| S-04 | Una placa distinta entre eventos del mismo precinto se acepta (caso 12). | Bloquearla perdería eventos reales de campo. | Agregar la comparación en el validador de cadena. |
+| S-05 | La hora del evento no puede superar la hora del servidor más 5 minutos (regla 4). | El caso 13 (42 min en el futuro) exige alguna regla; 5 minutos cubre desajustes pequeños de reloj. | Cambiar `TOLERANCIA_FUTURO` en el caso de uso y su espejo en el cliente. |
+| S-06 | Un retiro INTEGRO después de una verificación VIOLENTADO se acepta. | La regla del enunciado solo restringe verificaciones. | Extender la regla 3 de `CadenaCustodia` a los retiros. |
+| S-07 | Mismo `id_evento` con contenido distinto: se devuelve el original sin compararlo. | El enunciado no define el caso; comparar agrega reglas no pedidas. | Comparar campos al detectar un duplicado y responder 409 si difieren. |
+| S-08 | El cliente es un texto en `precinto`, no una entidad. | El enunciado no pide gestionar clientes. | Agregar la tabla `cliente` y una clave foránea. |
+| S-09 | El script de carga es el `data.sql` que se ejecuta al arrancar. | "Incluye un script que cargue los precintos de ejemplo." | Separar el script y su ejecución manual. |
+| S-10 | Con la memoria del equipo, la prueba de carga usa 1,25 millones de filas y 60 s. | H2 en memoria no soporta 9,2 millones con `-Xmx2g`. | Repetir con PostgreSQL y el volumen completo. |
+| S-11 | El diseño de REEMPLAZO de `GUIA-EXTENSION.md` es una propuesta. | El enunciado no define la representación ni el contrato. | Rehacer los pasos 1, 4 y 5 de la guía. |
+| S-12 | Un `X-Rol` con un valor desconocido recibe 403, y la ausencia de `X-Usuario` o `X-Rol` recibe 401. | El gateway entrega solo `INSPECTOR` o `SUPERVISOR`. | Tratar el valor desconocido como 401. |
+| S-13 | La pantalla de garita registra siempre con `origen = garita-web`. | El enunciado define ese origen para la garita; pedirlo al usuario añade errores. | Agregar el campo al formulario con la validación `TAB-nnn` o `garita-web`. |
 
 ## Decisiones
 
@@ -216,7 +216,7 @@ Las horas son las del reloj del equipo de desarrollo el 28 de noviembre de 2026.
 |---|---|---|
 | Commits B6 (422) y B7 (cédula en logs) separados | Un solo commit | El handler y su prueba de log se escribieron juntos; separarlos habría dejado un commit sin prueba. |
 | Rutas `''` y `garita` cargan `GARITA_ROUTES` | `''` redirige a `garita` | Una sola URL para la funcionalidad. |
-| Campo `origen` en el formulario | Constante `garita-web` | S-14. |
+| Campo `origen` en el formulario | Constante `garita-web` | S-13. |
 | `ngSubmit` en la búsqueda | `(submit)` con `preventDefault` | `ngSubmit` solo existe con `FormGroupDirective` o `NgForm`; sin ellos el evento no se disparaba y lo detectaron las pruebas de la página. |
 | `@Transactional` en el adaptador | `TransactionTemplate` | D-16. |
 
@@ -238,7 +238,7 @@ Las horas son las del reloj del equipo de desarrollo el 28 de noviembre de 2026.
 
 | No probado | Por qué |
 |---|---|
-| 10 minutos de carga y 9,2 millones de filas | No caben en H2 en memoria ni en el presupuesto de tiempo (S-11, R-03). |
+| 10 minutos de carga y 9,2 millones de filas | No caben en H2 en memoria ni en el presupuesto de tiempo (S-10, R-03). |
 | Contención de varios eventos sobre el mismo precinto bajo carga sostenida | La medición usa precintos distintos (R-01). |
 
 ## Lo que dejé fuera y por qué
