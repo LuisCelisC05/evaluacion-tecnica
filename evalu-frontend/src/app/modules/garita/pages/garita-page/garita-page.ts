@@ -4,6 +4,7 @@ import { ApiError } from '../../../../core/interceptors/http-error.interceptor';
 import { SessionService } from '../../../../core/services/session.service';
 import { CadenaCustodia } from '../../components/cadena-custodia/cadena-custodia';
 import { EventoForm } from '../../components/evento-form/evento-form';
+import { SessionBar } from '../../components/session-bar/session-bar';
 import { PrecintoSearch } from '../../components/precinto-search/precinto-search';
 import { Precinto } from '../../models/precinto.model';
 import { PrecintoService } from '../../services/precinto.service';
@@ -14,8 +15,13 @@ type EstadoBusqueda = 'inicial' | 'cargando' | 'ok' | 'noEncontrado' | 'error';
 @Component({
   selector: 'app-garita-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PrecintoSearch, CadenaCustodia, EventoForm],
+  imports: [PrecintoSearch, CadenaCustodia, EventoForm, SessionBar],
   template: `
+    <header class="border-b border-slate-300 bg-slate-50 p-4">
+      <div class="mx-auto max-w-6xl">
+        <app-session-bar />
+      </div>
+    </header>
     <main id="contenido" tabindex="-1" class="mx-auto max-w-6xl p-4 sm:p-6">
       <h1 class="text-2xl font-semibold text-slate-900">Garita: custodia de precintos</h1>
 
