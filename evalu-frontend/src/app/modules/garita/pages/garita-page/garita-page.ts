@@ -3,6 +3,7 @@ import { Subscription } from 'rxjs';
 import { ApiError } from '../../../../core/interceptors/http-error.interceptor';
 import { SessionService } from '../../../../core/services/session.service';
 import { CadenaCustodia } from '../../components/cadena-custodia/cadena-custodia';
+import { EventoForm } from '../../components/evento-form/evento-form';
 import { PrecintoSearch } from '../../components/precinto-search/precinto-search';
 import { Precinto } from '../../models/precinto.model';
 import { PrecintoService } from '../../services/precinto.service';
@@ -13,7 +14,7 @@ type EstadoBusqueda = 'inicial' | 'cargando' | 'ok' | 'noEncontrado' | 'error';
 @Component({
   selector: 'app-garita-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PrecintoSearch, CadenaCustodia],
+  imports: [PrecintoSearch, CadenaCustodia, EventoForm],
   template: `
     <main id="contenido" tabindex="-1" class="mx-auto max-w-6xl p-4 sm:p-6">
       <h1 class="text-2xl font-semibold text-slate-900">Garita: custodia de precintos</h1>
@@ -43,6 +44,15 @@ type EstadoBusqueda = 'inicial' | 'cargando' | 'ok' | 'noEncontrado' | 'error';
             </h2>
             <app-cadena-custodia [precinto]="p" />
           </section>
+
+          @if (session.rol() === 'INSPECTOR') {
+            <section aria-labelledby="registro-titulo" class="mt-8">
+              <h2 id="registro-titulo" class="mb-2 text-xl font-semibold text-slate-900">
+                Registrar evento
+              </h2>
+              <app-evento-form [serial]="p.serial" (registrado)="actualizar(p.serial)" />
+            </section>
+          }
         }
       }
     </main>
@@ -77,6 +87,15 @@ export class GaritaPage implements OnDestroy {
         this.mensaje.set(`Precinto ${p.serial} encontrado. Estado: ${p.estado}.`);
       },
       error: (e: ApiError) => this.fallo(e),
+    });
+  }
+
+  /** Recarga la cadena sin ocultarla ni destruir el formulario (conserva el mensaje de resultado). */
+  actualizar(serial: string): void {
+    this.suscripcion?.unsubscribe();
+    this.suscripcion = this.service.buscar(serial).subscribe({
+      next: (p) => this.precinto.set(p),
+      error: () => this.mensaje.set('El evento se registró, pero no fue posible actualizar la cadena. Busque de nuevo.'),
     });
   }
 
