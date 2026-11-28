@@ -8,7 +8,7 @@ import { serialValidator } from '../../models/evento.validators';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ReactiveFormsModule],
   template: `
-    <form (ngSubmit)="enviar()" novalidate autocomplete="off" class="flex flex-col gap-2">
+    <form (submit)="enviar($event)" novalidate autocomplete="off" class="flex flex-col gap-2">
       <label for="serial" class="font-medium text-slate-900">Serial del precinto</label>
       <p id="serial-ayuda" class="text-sm text-slate-700">
         Formato PR, 8 dígitos y un dígito verificador. Ejemplo: PR204811376.
@@ -58,7 +58,8 @@ export class PrecintoSearch {
     return String(errores?.['requerido'] ?? errores?.['serial'] ?? '');
   }
 
-  enviar(): void {
+  enviar(evento?: Event): void {
+    evento?.preventDefault();
     this.intentado.set(true);
     this.control.markAsTouched();
     if (this.control.invalid) {
